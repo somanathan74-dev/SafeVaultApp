@@ -1,0 +1,57 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container mt-4">
+    <h1 class="mb-4 text-center">Welcome to SafeVault Dashboard</h1>
+    <div class="text-center mt-4">
+        @if (User.Identity?.IsAuthenticated ?? false)
+    {
+        <p>You are logged in as: <strong>@User.Identity.Name</strong></p>
+
+        <form asp-controller="Account" asp-action="Logout" method="post">
+            <button type="submit" class="btn btn-danger">Logout</button>
+        </form>
+    }
+    else
+    {
+        <a href="/Account/Login" class="btn btn-primary">Login</a>
+        <a href="/Account/Register" class="btn btn-secondary">Register</a>
+    }
+    </div>
+    <div class="row">
+        <!-- Vault Data -->
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h5 class="card-title">User Vault</h5>
+                    <p class="card-text">Access your personal vault data securely.</p>
+                    <a href="/Vault/Data" class="btn btn-primary">Go to Data</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Vault -->
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Admin Vault</h5>
+                    <p class="card-text">Manage vault settings and admin features.</p>
+                    <a href="/Vault/Admin" class="btn btn-danger">Go to Admin</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Account -->
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Account</h5>
+                    <p class="card-text">Login, register, or manage your account.</p>
+                    <a href="/Account/Login" class="btn btn-secondary">Login</a>
+                    <a href="/Account/Register" class="btn btn-outline-secondary">Register</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
